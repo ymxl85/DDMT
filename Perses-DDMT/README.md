@@ -1,55 +1,45 @@
-# Apply Perses-DDMT Patch to WeightDD
+# Perses-DDMT
 
-This patch adds **Metamorphic Testing (MT) oracle** support to Perses delta debugging.
+DDMT for reducing C programs that trigger compiler wrong-result bugs, built on [WeightDD](https://github.com/weightdd/WeightDD). One patch provides three variants:
 
-## What the patch adds
+| Variant | Reducer option |
+|---|---|
+| Perses-DDMT | `-r perses_ddmin` |
+| [ProbDD-DDMT](../ProbDD-DDMT) | `-r perses_probdd` |
+| [WDD-DDMT](../WDD-DDMT) | `-r perses_wdd` |
 
-- `ddmt/emi_predicate.sh` — MT oracle implementation
-- `ddmt/orion_ast.py` — AST-based EMI generator  
-- `run_perses_ddmt.sh` — Convenience wrapper script
-- `benchmark_sets_example.txt` — 8 pre-configured test cases
-- `perses_ddmt.md` — Full documentation
+## How it works
 
-## How to apply
+A usual oracle compares the buggy compiler with a correct reference compiler. DDMT needs no reference compiler. For a candidate program P:
 
-```bash
-# 1. Clone WeightDD from GitHub
-git clone https://github.com/weightdd/WeightDD.git
-cd WeightDD
+1. Run the subject's original undefined-behaviour checks.
+2. Build an equivalent variant P′ by deleting code that P never executes (EMI).
+3. Accept P if the buggy compiler's binaries for P and P′ print different output.
 
-# 2. Apply the patch
-git apply perses-ddmt.patch
-
-# 3. Run the benchmark
-bash run_perses_ddmt.sh \
-  -sf benchmark_sets_example.txt \
-  -r perses_ddmin \
-  -i 1 -j 5 \
-  -o result_ddmt
-```
-
-Or with Docker:
+## Usage
 
 ```bash
-docker run --rm --cap-add SYS_PTRACE \
-  -v $(pwd):/tmp/work \
-  wddartifact/wdd:latest \
-  bash -c "cd /tmp/work && \
-    pip3 install -q libclang==11.0 && \
-    bash run_perses_ddmt.sh \
-      -sf benchmark_sets_example.txt \
-      -r perses_ddmin \
-      -i 1 -j 5 \
-      -o result_ddmt"
+git clone https://github.com/weightdd/WeightDD.git && cd WeightDD
+git apply ../DDMT/Perses-DDMT/perses-ddmt.patch
+git add -A && git commit -m "Apply Perses-DDMT"
+
+docker run --rm -v $(pwd):/tmp/WeightDD wddartifact/wdd:latest bash -lc \
+  "cd /tmp/WeightDD && bash run_perses_ddmt.sh \
+     benchmark_sets/ddmt_weightdd.txt benchmark_sets/ddmt_weightdd_overrides.ddmt.txt \
+     -r perses_ddmin -i 5 -j 4 -o result_ddmt"
 ```
 
-## What it does
+Commit after applying the patch. WeightDD resets uncommitted oracle files before each run, so without the commit the runs would use the original oracles.
 
-The MT oracle:
-- ✅ Works without a reference "good" compiler (GOODCC)
-- ✅ Uses only system `gcc` for coverage + the buggy compiler under test
-- ✅ Generates equivalent program variants (EMI) to detect compiler bugs
+## Subjects
 
-## For more details
+16 wrong-result bugs:
+- **WeightDD (4):** clang-21582, clang-23309, clang-27137, gcc-60116.
+- **Astra (12):** subject programs from the Astra artifact (Docker image `astraartifact/astra-artifact:1.0`). DDMT oracles for them are included in the patch.
 
-See `perses_ddmt.md` after applying the patch.
+## Results
+
+See [benchmarks/Compilers](../benchmarks/Compilers/ddmt_vs_baseline.md). In short, across 48 subject × reducer pairs:
+- **Output size:** DDMT is smaller in 7 pairs, the same in 9, and within 3 tokens in 20 more.
+- **Time:** DDMT takes a median of 1.57× the baseline's wall time.
+- **Bug preservation:** every reduced program still triggers the original bug.
