@@ -28,7 +28,13 @@ This artifact contains:
 # Replication Package details
 ```
 DDMT/
-├── Perse-DDMT              # implementation of the integration of Perse and MT
+├── Perses-DDMT              # implementation of the integration of Perse and MT
+│   ├── ddmt/                # implementaion of MR_EMI
+│   ├── readme                # Introduction for runing Perses-DDMT
+├── ProbDD-DDMT              # implementation of the integration of ProbDD and MT
+│   ├── readme                # Introduction for runing ProbDD-DDMT
+├── WDD-DDMT              # implementation of the integration of WDD and MT
+│   ├── readme                # Introduction for runing WDD-DDMT
 ├── ddmin-DDMT/             # implementation of the integration of ddmin and MT
 │   ├── src/                # implementaion of auxiliary functions and MRs for subject programs
 │   ├── printtokens/        # scripts for runing ddmin-DDMT
@@ -39,9 +45,9 @@ DDMT/
 │   ├── *.py                # implementaion of DDImage_DDMT and MRs for image classification
 │   ├── readme                # steps for running DDImage_DDMT
 ├── benchmarks/             # Experimental results
-│   ├── Compilers/          # results and subjects of C compilers
+│   ├── Compilers/          # results  on C compilers
 │   ├── Siemens/            # summary of results on Siemens programs
-│   ├── ImageClassifiers/            # summary of results on Image classifiers
+│   ├── ImageClassifiers/            # Results on Image classifiers
 
 ```
 ---
@@ -52,11 +58,7 @@ DDMT/
 > Readme file describes the details about each experiment:
 > > **ddmin-DDMT**: [readme.md](./ddmin-DDMT/readme.md)
 > > 
-> > **Perses-DDMT**: [readme.md](./Perses-DDMT/readme.md)
-> > 
-> > **ProbDD-DDMT**
-> > 
-> > **WDD-DDMT**
+> > **Perses-DDMT/ProbDD-DDMT/WDD-DDMT**: [readme.md](./Perses-DDMT/readme.md)
 > > 
 > > **DDImage-DDMT**: [readme.md](./DDImage-DDMT/readme.md)
 > > 
