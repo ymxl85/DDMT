@@ -49,5 +49,15 @@ DDMT/
 ---
 # How to apply
 ```
-
+> Readme file describes the details about each experiment:
+> > **ddmin-DDMT**: 
+> > 
+> > **Perses-DDMT**
+> > 
+> > **ProbDD-DDMT**
+> > 
+> > **WDD-DDMT**
+> > 
+> > **DDImage-DDMT**
+> > 
 
