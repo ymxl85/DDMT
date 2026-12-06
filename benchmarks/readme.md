@@ -24,7 +24,7 @@ The results of Perses-DDMT, ProbDD-DDMT and WDD-DDMT are summarized in [ddmt_vs_
 
 ## 3 Results for image classifiers
 
-The overall results are summarized in [Summary of average-size-query-time.xls](./ImageClassifiers/Summary of average-size-query-time.xls)
+The overall results are summarized in [Summary_of_average-size-query-time.xls](./ImageClassifiers/Summary_of_average-size-query-time.xls)
 
 The detailed results for MobileNet: [results_mobilenet.csv](./ImageClassifiers/results_mobilenet.csv)
 
