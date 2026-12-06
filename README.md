@@ -48,7 +48,7 @@ DDMT/
 
 ---
 # How to apply
-```
+
 > Readme file describes the details about each experiment:
 > > **ddmin-DDMT**: 
 > > 
