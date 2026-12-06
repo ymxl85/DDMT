@@ -25,7 +25,7 @@ This artifact contains:
 > Experimental results.
 
 ---
-# Implementation details
+# Replication Package details
 ```
 DDMT/
 ├── Perse-DDMT              # implementation of the integration of Perse and MT
