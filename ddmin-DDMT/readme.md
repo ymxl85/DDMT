@@ -13,7 +13,7 @@ For ddmin-DDMT:
 Run the corresponding script directly for each subject:
 
 ```bash
-/bin/sh printtokens/run.sh
+/bin/sh printtokens/run-mr1.sh
 /bin/sh replace/run.sh
 /bin/sh schedule/run.sh
 
