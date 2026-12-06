@@ -52,7 +52,7 @@ DDMT/
 > Readme file describes the details about each experiment:
 > > **ddmin-DDMT**: [readme.md](./ddmin-DDMT/readme.md)
 > > 
-> > **Perses-DDMT**
+> > **Perses-DDMT**: [readme.md](./DDImage-DDMT/readme.md)
 > > 
 > > **ProbDD-DDMT**
 > > 
