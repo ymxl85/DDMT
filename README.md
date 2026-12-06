@@ -34,6 +34,7 @@ DDMT/
 │   ├── printtokens/        # scripts for runing ddmin-DDMT
 │   ├── replace/            # scripts for runing ddmin-DDMT
 │   └── schedule/           # scripts for runing ddmin-DDMT
+│   └── readme           # Introduction for runing ddmin-DDMT
 ├── DDImage-DDMT/             # implementation of the integration of DDImage and MT
 │   ├── *.py                # implementaion of DDImage_DDMT and MRs for image classification
 │   ├── readme                # steps for running DDImage_DDMT
