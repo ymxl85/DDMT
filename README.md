@@ -35,8 +35,8 @@ DDMT/
 │   ├── replace/            # scripts for runing ddmin-DDMT
 │   └── schedule/           # scripts for runing ddmin-DDMT
 ├── DDImage-DDMT/             # implementation of the integration of DDImage and MT
-│   ├── src/                # implementaion of DDImage_DDMT and MRs for image classification
-│   ├── run                # steps for running DDImage_DDMT
+│   ├── *.py                # implementaion of DDImage_DDMT and MRs for image classification
+│   ├── readme                # steps for running DDImage_DDMT
 ├── benchmarks/             # Experimental results
 │   ├── Compilers/          # results and subjects of C compilers
 │   ├── Siemens/            # summary of results on Siemens programs
