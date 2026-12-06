@@ -46,10 +46,4 @@ DDMT/
 ```
 ---
 
-The experimental operating environment are described as below.
 
-```
-   Ubuntu 16.04
-
-   Python 3.0
-```
