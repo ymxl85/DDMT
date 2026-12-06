@@ -50,7 +50,7 @@ DDMT/
 # How to apply
 
 > Readme file describes the details about each experiment:
-> > **ddmin-DDMT**: 
+> > **ddmin-DDMT**: [readme.md](./ddmin-DDMT/readme.md)
 > > 
 > > **Perses-DDMT**
 > > 
