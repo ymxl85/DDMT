@@ -18,7 +18,7 @@ For example, "data:3;28;0.046361207962;=>I": the size is 3, the number of querie
 
 ## 2 Results for C compilers
 
-The results are summarized in [perse_ddmt_result.csv](./Compilers/perse_ddmt_result.csv)
+The results of Perses-DDMT, ProbDD-DDMT and WDD-DDMT are summarized in [ddmt_vs_baseline.md](./Compilers/ddmt_vs_baseline.md).
 
 ---
 

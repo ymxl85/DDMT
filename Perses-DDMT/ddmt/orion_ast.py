@@ -17,6 +17,8 @@ Dependencies (no docker patching required):
 
 import os
 import re
+import json
+import hashlib
 import random
 import argparse
 
@@ -142,12 +144,16 @@ def _collect_candidates(cursor, abs_path, covered, uncovered, cx):
 
 
 def _still_referenced(func_name, lines, removed_lines):
-    """Return True if func_name is called in any non-removed line."""
+    """Return True if func_name is called in the non-removed text.
+
+    The kept lines are searched as one string so that a call split across
+    lines (e.g. Perses' one-token-per-line formatting: "f\\n(") is found.
+    """
     pattern = re.compile(r"\b" + re.escape(func_name) + r"\s*\(")
-    for i, line in enumerate(lines):
-        if (i + 1) not in removed_lines and pattern.search(line):
-            return True
-    return False
+    kept = "".join(
+        line for i, line in enumerate(lines) if (i + 1) not in removed_lines
+    )
+    return pattern.search(kept) is not None
 
 
 def gen_variant(prog_file, lines, covered, uncovered, prune_prob):
@@ -157,7 +163,18 @@ def gen_variant(prog_file, lines, covered, uncovered, prune_prob):
     tu = index.parse(abs_path, args=["-x", "c"])
 
     candidates = _collect_candidates(tu.cursor, abs_path, covered, uncovered, _cx)
+    return _select_variant(lines, candidates, prune_prob)
 
+
+def collect_candidates(prog_file, covered, uncovered):
+    """Parse prog_file once and return its dead-code removal candidates."""
+    abs_path = os.path.abspath(prog_file)
+    tu = _cx.Index.create().parse(abs_path, args=["-x", "c"])
+    return _collect_candidates(tu.cursor, abs_path, covered, uncovered, _cx)
+
+
+def _select_variant(lines, candidates, prune_prob):
+    """Randomly apply candidate removals (innermost-first) to lines."""
     removed_lines  = set()   # lines to drop entirely (function removals)
     emptied_ranges = []      # (start, end) interiors to blank (block removals)
 
@@ -217,10 +234,49 @@ if __name__ == "__main__":
              "Use versioned gcov for older compilers, e.g. "
              "'/compilers/gcc/4.8.0/bin/gcov'.",
     )
+    parser.add_argument(
+        "--cache",
+        default=None,
+        help="JSON file caching coverage-derived candidates for this exact "
+             "program (keyed by its sha256). Later calls on the same program "
+             "skip the coverage build/run and the libclang parse; each call "
+             "still draws a fresh random variant.",
+    )
     args = parser.parse_args()
 
     with open(args.prog_file) as f:
         lines = f.readlines()
+
+    if args.cache:
+        with open(args.prog_file, "rb") as f:
+            key = hashlib.sha256(f.read()).hexdigest()
+        cands = None
+        try:
+            with open(args.cache) as f:
+                c = json.load(f)
+            if c.get("key") == key:
+                cands = c["cands"]
+                if cands is None:          # coverage failed on this program
+                    raise SystemExit(1)
+        except (OSError, ValueError, KeyError):
+            pass
+        if cands is None:
+            covered, uncovered = collect_coverage(args.prog_file, args.cov_cmd, args.gcov)
+            if covered or uncovered:
+                cands = collect_candidates(args.prog_file, covered, uncovered)
+            with open(args.cache, "w") as f:
+                json.dump({"key": key, "cands": cands}, f)
+            if cands is None:
+                raise SystemExit(1)
+        for _ in range(10):
+            variant = _select_variant(lines, cands, PRUNE_PROB)
+            with open("small_emi.c", "w") as f:
+                f.writelines(variant)
+            if os.system(args.cov_cmd + " -o /dev/null small_emi.c 2>/dev/null") == 0:
+                raise SystemExit(0)
+        if os.path.exists("small_emi.c"):
+            os.remove("small_emi.c")
+        raise SystemExit(1)
 
     covered, uncovered = collect_coverage(args.prog_file, args.cov_cmd, args.gcov)
     if not covered and not uncovered:
