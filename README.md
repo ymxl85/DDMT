@@ -57,7 +57,9 @@ DDMT/
 
 > Readme file describes the details about each experiment:
 > > **ddmin-DDMT**: [readme.md](./ddmin-DDMT/readme.md)
-> > 
+> > For example, run DDMT on subject replace,
+> > ```bash
+    /bin/sh replace/run.sh
 > > **Perses-DDMT/ProbDD-DDMT/WDD-DDMT**: [readme.md](./Perses-DDMT/readme.md)
 > > 
 > > **DDImage-DDMT**: [readme.md](./DDImage-DDMT/readme.md)
